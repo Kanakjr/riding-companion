@@ -1,0 +1,45 @@
+{
+ "title": "Cover, one screw lost, 20 N",
+ "format": "5.159",
+ "target": 3,
+ "body": "a.cover",
+ "inputs": [
+  "watch.ear_top",
+  "cover.view",
+  "watch.case_h + gasket.thick",
+  "watch.ear_span"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d1m6yys92166136261;axis=z;parts=ac2iu,2,0 c5owv,1,1 e8iw7,2,0 fqvky,1,0 hzi1i,2,0 k13ef,2,2 k1rxv,1,1 ll9pv,1,0 pqqrd,1,1 q7pe1,1,0 qnuvs,1,1 sh887,1,1 x6cjd,1,1;c5owv:contact=-25,33.9,-25,33.9 -32,32,-32,32 -2.6,15.1,-2.6,0.3;k13ef:contact=-25,33.9,-3.9,-3.9,3.9,3.9 -32,32,-29.9,22.1,-22.1,29.9 -2.6,15.1,-2.6,-2.6,14.7,14.7;k1rxv:contact=-25,33.9,-21.6,22.1 -32,32,-25.5,25.5 -2.6,15.1,0,11.7;pqqrd:contact=-25,33.9,-21,21 -32,32,-21,21 -2.6,15.1,11.4,11.9;qnuvs:contact=-25,33.9,-25,25.8 -32,32,-32,32 -2.6,15.1,-2.6,5;sh887:contact=-25,33.9,-14.6,14.6 -32,32,-14.6,14.6 -2.6,15.1,-2.6,0;x6cjd:contact=-25,33.9,-25,33.9 -32,32,-32,32 -2.6,15.1,-2.6,15.1;x6cjd:material=1018 steel;k13ef:material=Mild steel;watch.ear_top @ watch.ear_top:mm1:5 @ watch.ear_top=5;cover.view @ cover.view:mm1:39.4 @ cover.view=39.4;watch.case_h + gasket.thick @ watch.case_h:mm1:11.4 gasket.thick:mm1:0.5 @ watch.case_h+gasket.thick=11.9;watch.ear_span @ watch.ear_span:mm1:50.9 @ watch.ear_span=50.9;x6cjd:layout=17500,0,0,0,-29.9,58.9,64,17.7;k1rxv:layout=2220,0,0.2,0,5.8,58.9,64,17.7;pqqrd:layout=1760,0,0,0,11.6,58.9,64,17.7;#=1c75akd",
+  "touches": "0=1;0:x6cjd=0.69;0:k13ef=1;1=1;1:x6cjd=0.81;1:k1rxv=1;1:pqqrd=0.99",
+  "strength": "formed=",
+  "answer": "source=d1m6yys92166136261;axis=z;solid=3868191338;strength=1544540019;up=[0.325,0.536,0.779];asked=3394720850-unfinished"
+ },
+ "partBox": [
+  [-25,-32,-2.6],
+  [33.9,32,15.1]
+ ],
+ "partUp": [0.325,0.536,0.779],
+ "down": [0,0,-1],
+ "loadDuration": "60 s",
+ "temperature": "60 °C",
+ "clamps": [
+  {
+   "name": "Screw heads",
+   "faces": [
+    "screws concave [0,0,1] from [-4.3,21.9,13.05] to [4.3,30.3,15.1] 0t7z-o4ff-82-98bm-@3a27"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Watch pushing up",
+   "faces": [
+    "watch_well flat [0,0,-1] from [-22.15,-22.15,11.9] to [22.06,22.15,11.9] 0t7z-lpm3-16-@vqzz"
+   ],
+   "force": [0,0,"20 N"],
+   "supports": false
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "M5 nut" {
+  material "Mild steel" (density: 7850 kg/m3)
+  color "#c9a84a"
+  bought
+  designation "ISO 4032 M5"
+  param spin = 0 deg in -60..60 deg "Turn, to line up with its slot"
+  sketch s on xy { c = turn(ngon(6, across: 8 mm), spin) - circle(d: 5 mm) }
+  n = extrude(s, 4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

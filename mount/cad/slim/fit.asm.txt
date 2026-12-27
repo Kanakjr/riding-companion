@@ -1,0 +1,9 @@
+partdown 3
+assembly "Fit test, slim version" {
+  use top = part("fit_top.part")
+  use low = part("fit_bottom.part")
+  frame bed_a = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame bed_b = place(origin: [62 mm, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  joint a = fixed(bed_a, top.print_bed, same_way: true)
+  joint b = fixed(bed_b, low.print_bed, same_way: true)
+}

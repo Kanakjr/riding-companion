@@ -1,0 +1,11 @@
+partdown 3
+part "Strap and brake hose (reference)" {
+  material "EPDM rubber" (density: 1300 kg/m3)
+  color "#3a3d42"
+  bought
+  // rough: places read from photos, heights guessed. Only here to show what is close
+  sketch s on yz(-14 mm) { c = circle(d: 29 mm) - circle(d: 24.5 mm) }
+  strap = extrude(s, 7 mm, down: true)
+  hose = tube(along: spline([[35.0 mm, 30.4 mm, -14.7 mm], [9.7 mm, 38.7 mm, 3.0 mm], [-13.2 mm, 32.4 mm, 16.6 mm], [-37.8 mm, 15.8 mm, 21.6 mm]]), d: 11 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

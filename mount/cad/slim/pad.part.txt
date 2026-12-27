@@ -1,0 +1,14 @@
+partdown 3
+part "Spring pad, soft silicone sponge" {
+  material "Silicone sponge" (density: 250 kg/m3)
+  color "#c8693a"
+  bought
+  designation "Soft closed-cell silicone sponge sheet, 4 mm"
+  use puck = part("puck.part")
+  // why: 4 mm thick when loose and drawn squeezed by a third, which is what keeps the puck on the watch
+  // Lies on the pocket floor, under the charger
+  param squeezed = 2.7 mm in 2..3.6 mm "Thickness once squeezed"
+  sketch s on xy(-puck.puck_h) { c = circle(d: puck.puck_d - 1 mm) - circle(d: 10 mm) }
+  pad = extrude(s, squeezed, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

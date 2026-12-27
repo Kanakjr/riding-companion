@@ -1,0 +1,19 @@
+partdown 3
+part "Handlebar (reference)" {
+  material "1018 steel"
+  color "#55585c"
+  bought
+  // Measured on the bike: 22.2, 22.3 and 22.4 mm
+  param bar_d = 22.3 mm in 20..30 mm "Bar diameter"
+  param shim_t = 1 mm in 0.5..2 mm "Rubber shim thickness"
+  // rough: both angles, the bends and the 28 mm straight are estimated from photos
+  param rise = 35 deg in 15..50 deg "Slope of the bar, up to the right"
+  param sweep = 15 deg in 0..30 deg "Slant of the bar, forward to the right"
+  let half = 29 mm
+  let far = 70 mm
+  let dx = cos(rise) * cos(sweep)
+  let dy = -sin(sweep)
+  let dz = -sin(rise) * cos(sweep)
+  bar = tube(along: [[-half - far * dx, -far * dy, -far * dz], [-half, 0, 0], [half, 0, 0], [half + far * dx, far * dy, far * dz]], d: bar_d, bend: 45 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,34 @@
+partdown 3
+part "Lower clamp half" {
+  material "PETG"
+  color "#2a2c30"
+  made by print(walls: 6, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  use bar = part("bar.part")
+  param wide = 23 mm in 12..50 mm "Width along the bar"
+  param rows: count = 1 in 1..2 "Bolts on each side"
+  let bore = bar.bar_d + 2 * bar.shim_t
+  use body = part("body.part")
+  let by = body.by
+  // Underside. The ears are solid from here to the split, as a countersunk head pushes the plastic apart
+  let low_z = 19.5 mm
+  let at2 = [[[14.5 mm, by], [14.5 mm, -by], [-14.5 mm, by], [-14.5 mm, -by]], [[0, by], [0, -by]]][2 - rows]
+  // The flat crown is a short bridge, so the arch prints without support
+  let k = bore / 2 * cos(45 deg)
+  let crown = bore / 2 + 1 mm
+  sketch s on yz {
+    d = circle(d: bore + 14 mm)
+    f = rect(2 * by + 17 mm, low_z - 0.15 mm, center: [0, -(low_z + 0.15 mm) / 2], corner: [3.5 mm, 3.5 mm, 1 mm, 1 mm])
+    low = rect(80 mm, 40 mm, center: [0, -20.15 mm])
+    b = circle(d: bore) + polygon([[-k, -k], [-2 * k + crown, -crown], [2 * k - crown, -crown], [k, -k]])
+    outline = (d + f) & low - b
+  }
+  cap = extrude(s, wide, both: true)
+  // 90 degree seats for M5 countersunk heads up to 10 mm across. A smaller head just sits deeper
+  frame under = place(origin: [0, 0, -low_z], z: [0, 0, -1], x: [1, 0, 0])
+  bolts = hole(under, at: at2, d: 5.5 mm, countersink_d: 10.4 mm)
+  frame seats = axis(bolts, at: cap.near([0, 0, -low_z]))
+  // why: split face down, so the bolts squeeze the layers together
+  frame print_bed = place(origin: [0, 0, -0.15 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

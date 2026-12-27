@@ -1,0 +1,170 @@
+partdown 3
+part "Bottom: clamp half, charger pocket and watch seat in one" {
+  material "PETG"
+  color "#2a2c30"
+  made by print(walls: 6, infill: 100, supports: false)
+  or made by print(process: "SLS"), material "PA12"
+  use bar = part("bar.part")
+  use w = part("watch.part")
+  use puck = part("puck.part")
+  use pad = part("pad.part")
+  let bore = bar.bar_d + 2 * bar.shim_t
+  // why: the bolts stand outside the charger pocket, so the watch can sit lower
+  param by = 20 mm in 18..24 mm "Bar centre to each clamp bolt"
+  param floor_t = 6 mm in 4..12 mm "Floor over the bar"
+  let shelf = bore / 2 + floor_t
+  let back = shelf + pad.squeezed + puck.puck_h
+  // Height above the charger face where top and bottom meet
+  let split = 5 mm
+  let rim = back + split
+  // Distance from the middle to the two cover screws
+  let sy = 26 mm
+  // rough: the turn is estimated from photos, and the straight bar is only about 25 mm long
+  param turn = 35 deg in -45..45 deg "Clamp turned under the watch"
+  param grip = 23 mm in 18..28 mm "Clamp length along the bar"
+  let cu = cos(turn)
+  let su = sin(turn)
+  frame along = place(origin: [0, 0, 0], z: [cu, su, 0], x: [-su, cu, 0])
+  // Outline that follows the watch and its ears
+  sketch outline_plan on xy(rim) {
+    o = round(circle(r: 25 mm) + polygon([[-21.3 mm, 14 mm], [-16.2 mm, 27 mm], [-9 mm, 32 mm], [9 mm, 32 mm], [16.2 mm, 27 mm], [21.3 mm, 14 mm], [21.3 mm, -14 mm], [16.2 mm, -27 mm], [9 mm, -32 mm], [-9 mm, -32 mm], [-16.2 mm, -27 mm], [-21.3 mm, -14 mm]]), 4 mm)
+  }
+  shell_block = extrude(outline_plan, rim - 9 mm, down: true)
+  // The underside narrows towards the bar. No side leans more than 45 degrees, so it prints without support
+  sketch cone_side on xz { p = polygon([[0, 8 mm], [19.5 mm, 8 mm], [19.5 mm, 9 mm], [36 mm, 25.5 mm], [36 mm, rim + 1 mm], [0, rim + 1 mm]]) }
+  underside = cut(cone_side, axis: y, outside: true)
+  // why: they start 3.7 mm up, because a slope from the very bottom put a sharp corner where a knock along the bar pulls
+  // Slopes of 45 degrees from the foot out to the round underside, so its corners need no support
+  sketch gusset_plan on xy(9 mm) { g = circle(r: 19.5 mm) }
+  gusset = extrude(gusset_plan, 8.85 mm, down: true)
+  frame across = place(origin: [0, 0, 0], z: [su, -cu, 0], x: [cu, su, 0])
+  let ga = grip / 2
+  sketch gusset_side on across { g = polygon([[ga, -1 mm], [ga, 3.7 mm], [ga + 4.8 mm, 8.5 mm], [ga + 20 mm, 8.5 mm], [ga + 20 mm, -1 mm]]) + polygon([[-ga, -1 mm], [-ga, 3.7 mm], [-ga - 4.8 mm, 8.5 mm], [-ga - 20 mm, 8.5 mm], [-ga - 20 mm, -1 mm]]) }
+  gusset_slope = cut(gusset_side, both: true)
+  sketch foot_side on along { f = rect(2 * by + 17 mm, 18.5 mm, center: [0, 9.4 mm], corner: 2 mm) }
+  foot = extrude(foot_side, grip, both: true)
+  // The cable leaves at the lower left, clear of the cover screw. A short chin carries it, with a waist for a cable tie
+  let ca = 240 deg
+  let cx = cos(ca)
+  let cy = sin(ca)
+  frame chin_f = place(origin: [0, 0, 0], z: [cy, -cx, 0], x: [cx, cy, 0])
+  sketch chin_side on chin_f { c = polygon([[16 mm, shelf], [37 mm, shelf], [38 mm, shelf - 1 mm], [38 mm, shelf - 4 mm], [38 mm - shelf + 4.15 mm, 0.15 mm], [16 mm, 0.15 mm]]) }
+  chin = extrude(chin_side, 13 mm, both: true)
+  frame waist_f = place(origin: [33.5 * cx * 1 mm, 33.5 * cy * 1 mm, shelf], z: [0, 0, 1], x: [cx, cy, 0])
+  sketch waist_plan on waist_f { n = rect(4 mm, 3 mm, center: [0, 6 mm]) + rect(4 mm, 3 mm, center: [0, -6 mm]) }
+  tie_waist = cut(waist_plan)
+  // The flat crown is a short bridge, so the arch prints without support
+  let k = bore / 2 * cos(45 deg)
+  let crown = bore / 2 + 1 mm
+  sketch bore_side on along { b = circle(d: bore) + polygon([[-k, k], [-2 * k + crown, crown], [2 * k - crown, crown], [k, k]]) }
+  bar_bore = cut(bore_side)
+  // Room past both ends of the clamp for the cable strap and for the bends in the bar
+  let rl = 16 mm
+  let kl = rl * cos(45 deg)
+  frame left_end = place(origin: [-(grip / 2 + 40 mm) * cu, -(grip / 2 + 40 mm) * su, 0], z: [-cu, -su, 0], x: [su, -cu, 0])
+  frame right_end = place(origin: [(grip / 2 + 40 mm) * cu, (grip / 2 + 40 mm) * su, 0], z: [cu, su, 0], x: [-su, cu, 0])
+  sketch strap_side on left_end { b = circle(r: rl) + polygon([[-kl, kl], [-2 * kl + rl, rl], [2 * kl - rl, rl], [kl, kl]]) }
+  strap_room = cut(strap_side, depth: 40 mm)
+  sketch bend_side on right_end { b = circle(r: 14 mm) + polygon([[-9.9 mm, 9.9 mm], [-5.8 mm, 14 mm], [5.8 mm, 14 mm], [9.9 mm, 9.9 mm]]) }
+  bend_room = cut(bend_side, depth: 40 mm)
+  // Seat for the watch. It stops about 0.5 mm short of its domed back, so a knock can't push the watch far
+  let well_r = w.case_d / 2 + 0.5 mm
+  sketch well_plan on xy(rim) { w = circle(r: well_r) }
+  watch_well = cut(well_plan, depth: split - 0.2 mm)
+  // Notches for the four strap ears, about 0.8 mm bigger all round
+  let en = w.ear_span / 2 + 0.8 mm
+  sketch ear_plan on xy(rim) {
+    e = polygon([[9.2 mm, 12 mm], [9.2 mm, en], [13 mm, en], [13 mm, 24 mm], [19.6 mm, 15 mm], [16 mm, 12 mm]]) + polygon([[-9.2 mm, 12 mm], [-9.2 mm, en], [-13 mm, en], [-13 mm, 24 mm], [-19.6 mm, 15 mm], [-16 mm, 12 mm]]) + polygon([[9.2 mm, -12 mm], [9.2 mm, -en], [13 mm, -en], [13 mm, -24 mm], [19.6 mm, -15 mm], [16 mm, -12 mm]]) + polygon([[-9.2 mm, -12 mm], [-9.2 mm, -en], [-13 mm, -en], [-13 mm, -24 mm], [-19.6 mm, -15 mm], [-16 mm, -12 mm]])
+  }
+  ear_room = cut(ear_plan, depth: split - 0.6 mm)
+  // The charger drops straight in here, on its soft pad
+  param puck_gap = 0.25 mm in 0.1..0.6 mm "Gap round the charger"
+  sketch puck_plan on xy(rim) { p = circle(r: puck.puck_d / 2 + puck_gap) }
+  puck_pocket = cut(puck_plan, depth: rim - shelf)
+  // Three curved spring arms grip the charger. Two share a root at the front, one has its own on the right
+  // why: it should take a push to fit and then stay. They also hold it at whatever height the watch presses it to
+  // why: they lie along the wall, so they bend along the print layers. Upright fingers would have snapped between layers
+  param squeeze = 0.5 mm in 0.1..0.8 mm "How far each arm is pushed out"
+  param arm_t = 2 mm in 1.2..2.4 mm "Arm thickness"
+  let pr = puck.puck_d / 2 + puck_gap
+  // The arms print over a gap of two layers. The first push frees them if a thread sticks
+  let ledge = shelf + 5.2 mm
+  sketch room_plan on xy(rim) { g = (polygon([[0, 0], [25.017 mm, 16.558 mm], [11.842 mm, 27.564 mm], [-5.209 mm, 29.544 mm], [-20.555 mm, 21.851 mm], [-29.171 mm, 7.003 mm]]) + polygon([[0, 0], [1.831 mm, -29.944 mm], [18.367 mm, -23.721 mm], [28.532 mm, -9.271 mm]])) & (circle(r: pr + arm_t + 0.9 mm) - circle(r: pr - 0.1 mm)) }
+  arm_room = cut(room_plan, depth: rim - ledge)
+  sketch arm_plan on xy(ledge + 0.4 mm) { f = (polygon([[0, 0], [23.959 mm, 18.054 mm], [10.995 mm, 27.913 mm], [-5.209 mm, 29.544 mm], [-19.879 mm, 22.469 mm], [-28.689 mm, 8.771 mm]]) + polygon([[0, 0], [3.656 mm, -29.776 mm], [19.682 mm, -22.641 mm], [28.978 mm, -7.765 mm]])) & (circle(r: pr + arm_t) - circle(r: pr)) }
+  arms = extrude(arm_plan, 5.8 mm)
+  sketch root_plan on xy(ledge - 0.4 mm) { f = (polygon([[0, 0], [-3.656 mm, 29.776 mm], [-8.771 mm, 28.689 mm]]) + polygon([[0, 0], [27.615 mm, -11.722 mm], [28.978 mm, -7.765 mm]])) & (circle(r: pr + arm_t + 1.5 mm) - circle(r: pr)) }
+  roots = extrude(root_plan, 6.6 mm)
+  // A bump at the end of each arm, sloped on top so the charger slides in
+  let tip_r = puck.puck_d / 2 - squeeze
+  sketch tip_plan on xy(ledge + 0.4 mm) { f = (polygon([[0, 0], [23.959 mm, 18.054 mm], [21.941 mm, 20.460 mm]]) + polygon([[0, 0], [-27.615 mm, 11.722 mm], [-28.689 mm, 8.771 mm]]) + polygon([[0, 0], [3.656 mm, -29.776 mm], [6.749 mm, -29.231 mm]])) & (circle(r: pr + 0.5 mm) - circle(r: tip_r)) }
+  tips = extrude(tip_plan, 5.8 mm)
+  way_in = chamfer(edges(tips.end, tips.sides), 0.6 mm)
+  tip_under = chamfer(edges(tips.start, tips.sides), 0.6 mm)
+  // Cable way, open at the top so the cable is laid in with its plug left on. It is also the drain
+  frame way_f = place(origin: [0, 0, rim], z: [0, 0, 1], x: [cx, cy, 0])
+  sketch cable_plan on way_f { c = rect(38 mm, puck.cable_w + 0.8 mm, center: [29 mm, 0]) }
+  cable_way = cut(cable_plan, depth: rim - shelf)
+  // Open sides: buttons on the right, air on the left, and a channel for air under the watch
+  sketch side_plan on xy(rim) {
+    s = (polygon([[0, 0], [40 mm, -31.5 mm], [40 mm, 31.5 mm]]) + polygon([[0, 0], [-40 mm, -31.5 mm], [-40 mm, 31.5 mm]])) - circle(r: 20.5 mm)
+  }
+  side_windows = cut(side_plan, depth: split + 3 mm)
+  sketch air_plan on xy(rim) { a = rect(60 mm, 8 mm) }
+  air_way = cut(air_plan, depth: split + 3 mm)
+  // M5 clamp bolts. The slot stops each nut turning. The front one slides in from the left, the rear one from the right
+  // why: with both on the right, one slot ran under the front cover screw and weakened it
+  // why: the slots are 5.6 mm high so that a 5 mm nyloc nut fits as well as a plain one
+  frame under = place(origin: [0, 0, 0.15 mm], z: [0, 0, -1], x: [cu, su, 0])
+  bolts = hole(under, at: [[0, by], [0, -by]], d: 5.5 mm, depth: 21.8 mm)
+  let nl = 17.15 mm
+  frame nut_level = place(origin: [0, 0, nl], z: [0, 0, 1], x: [cu, su, 0])
+  sketch nut_plan on nut_level { s = rect(44.8 mm, 8.4 mm, center: [-17.6 mm, by]) + rect(44.8 mm, 8.4 mm, center: [17.6 mm, -by]) }
+  nut_slots = cut(nut_plan, depth: 5.6 mm)
+  // Two steps of one layer each above the nut, so the hole in this roof is bridged and needs no support
+  frame step_1 = place(origin: [0, 0, nl + 0.2 mm], z: [0, 0, 1], x: [cu, su, 0])
+  sketch step_plan_1 on step_1 { s = rect(5.5 mm, 8.4 mm, center: [0, by]) + rect(5.5 mm, 8.4 mm, center: [0, -by]) }
+  roof_step_1 = cut(step_plan_1, depth: 0.3 mm)
+  frame step_2 = place(origin: [0, 0, nl + 0.4 mm], z: [0, 0, 1], x: [cu, su, 0])
+  sketch step_plan_2 on step_2 { s = rect(5.5 mm, 5.5 mm, center: [0, by]) + rect(5.5 mm, 5.5 mm, center: [0, -by]) }
+  roof_step_2 = cut(step_plan_2, depth: 0.3 mm)
+  // Past the clamp's end the slots are open below, so the nuts pull on solid plastic only
+  sketch open_plan on nut_level { s = rect(29 mm, 8.4 mm, center: [-grip / 2 - 14.5 mm, by]) + rect(29 mm, 8.4 mm, center: [grip / 2 + 14.5 mm, -by]) }
+  nut_way = cut(open_plan, depth: 17.5 mm)
+  // Round grooves along the floor corners of the nut slots, where cracks would start
+  let gz = nl - 4.4 mm
+  frame groove_r = place(origin: [40 * cu * 1 mm, 40 * su * 1 mm, 0], z: [cu, su, 0], x: [-su, cu, 0])
+  sketch groove_s on groove_r { g = repeat(circle(r: 1.2 mm), at: [[-by - 4.2 mm, gz], [-by + 4.2 mm, gz], [-by - 4.2 mm, nl - 1.2 mm]]) }
+  grooves = cut(groove_s, depth: 44.8 mm)
+  frame groove_l = place(origin: [4.8 * cu * 1 mm, 4.8 * su * 1 mm, 0], z: [cu, su, 0], x: [-su, cu, 0])
+  sketch groove_t on groove_l { g = repeat(circle(r: 1.2 mm), at: [[by - 4.2 mm, gz], [by + 4.2 mm, gz], [by + 4.2 mm, nl - 1.2 mm]]) }
+  grooves_l = cut(groove_t, depth: 44.8 mm)
+  frame ear_a = place(origin: [-su * by, cu * by, 0], z: [su, -cu, 0], x: [cu, su, 0])
+  frame ear_b = place(origin: [su * by, -cu * by, 0], z: [su, -cu, 0], x: [cu, su, 0])
+  sketch groove_e on ear_a { g = circle(r: 1.2 mm, center: [4.8 mm, gz]) }
+  grooves_e = cut(groove_e, depth: 8.4 mm, both: true)
+  sketch groove_f on ear_b { g = circle(r: 1.2 mm, center: [-4.8 mm, gz]) }
+  grooves_f = cut(groove_f, depth: 8.4 mm, both: true)
+  param skin = 0.2 mm in 0..0.4 mm "Layer left closed over each cover nut, for the screw to break"
+  // M4 cover screws, one between each pair of ears, into nuts slid in from the ends
+  frame top = place(origin: [0, 0, rim], z: [0, 0, 1], x: [1, 0, 0])
+  cover_screws = hole(top, at: [[0, sy], [0, -sy]], d: 4.5 mm, depth: split + 4 mm - skin)
+  // One 0.2 mm layer stays closed over each nut slot, so its roof prints as a plain bridge. The screw pushes through it
+  sketch tip_room_plan on xy(back - 5 mm) { t = circle(d: 4.5 mm, center: [0, sy]) + circle(d: 4.5 mm, center: [0, -sy]) }
+  tip_room = cut(tip_room_plan, depth: 8 mm)
+  sketch trap_plan on xy(back - 4 mm) { t = rect(7.35 mm, 20 mm, center: [0, sy + 5.7 mm]) + rect(7.35 mm, 20 mm, center: [0, -sy - 5.7 mm]) }
+  cover_traps = cut(trap_plan, depth: 5.6 mm)
+  // Round grooves in the upper corners of these slots, for the same reason
+  frame trap_end = place(origin: [0, 40 mm, back - 5 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame trap_end_2 = place(origin: [0, -40 mm, back - 5 mm], z: [0, -1, 0], x: [1, 0, 0])
+  sketch groove_g on trap_end { g = repeat(circle(r: 1 mm), at: [[3.675 mm, 0], [-3.675 mm, 0]]) }
+  grooves_g = cut(groove_g, depth: 18.3 mm)
+  sketch groove_h on trap_end_2 { g = repeat(circle(r: 1 mm), at: [[3.675 mm, 0], [-3.675 mm, 0]]) }
+  grooves_h = cut(groove_h, depth: 18.3 mm)
+  frame nut_seats = axis(bolts, at: nut_slots.floor)
+  frame trap_seats = axis(cover_screws, at: cover_traps.start)
+  frame seat = place(origin: [0, 0, back], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0.15 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame bar_o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [cu, su, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

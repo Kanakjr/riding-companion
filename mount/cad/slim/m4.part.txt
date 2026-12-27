@@ -1,0 +1,18 @@
+partdown 3
+part "M4 countersunk screw, 25 mm" {
+  material "Mild steel" (density: 7850 kg/m3)
+  color "#c9a84a"
+  bought
+  designation "ISO 7046 M4 x 25"
+  // rough: size read from a photo on a 10 mm grid, not measured
+  param len = 25 mm in 16..60 mm "Length, head included"
+  // The seat is cut for a slightly larger head, so this one sits a little below the face
+  let r = 2.0 mm
+  let hr = 3.9 mm
+  let top = -0.4 mm
+  sketch side on xz { p = polygon([[0, top], [hr, top], [r, top - hr + r], [r, top - len], [0, top - len]]) }
+  screw = revolve(side, axis: y)
+  sketch x on xy(top) { c = rect(3.8 mm, 1 mm) + rect(1 mm, 3.8 mm) }
+  drive = cut(x, depth: 1.8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

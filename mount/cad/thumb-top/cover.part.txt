@@ -1,0 +1,120 @@
+partdown 3
+part "Top cover with two thumb buttons" {
+  material "PETG"
+  color "#2a2c30"
+  made by print(walls: 5, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  use w = part("watch.part")
+  use g = part("gasket.part")
+  use b = part("body.part")
+  param view = 39.4 mm in 38..42 mm "Clear opening over the screen"
+  // rough: the watch's buttons are measured from photos to about 0.3 mm, so try this print on the bench first
+  param arm = 2.2 mm in 1.4..2.6 mm "Spring arm thickness: thinner is softer"
+  param gap_back = 0.4 mm in 0.2..1.2 mm "Rest gap at the rear button (Back)"
+  param gap_home = 0.5 mm in 0.2..1.5 mm "Rest gap at the front button (Home)"
+  param reach = 33.5 mm in 33..38 mm "Watch centre to the outside of the pads"
+  // The soft tape on this lip is what touches the watch
+  let lip = w.case_h + g.thick
+  let top_z = lip + 3.2 mm
+  let foot_z = b.split
+  sketch outline_plan on xy(foot_z) {
+    o = round(circle(r: 25 mm) + polygon([[-21.3 mm, 14 mm], [-16.2 mm, 27 mm], [-9 mm, 32 mm], [9 mm, 32 mm], [16.2 mm, 27 mm], [21.3 mm, 14 mm], [21.3 mm, -14 mm], [16.2 mm, -27 mm], [9 mm, -32 mm], [-9 mm, -32 mm], [-16.2 mm, -27 mm], [-21.3 mm, -14 mm]]), 4 mm)
+  }
+  block = extrude(outline_plan, top_z - foot_z)
+  soft = chamfer(edges(block.end), 0.8 mm)
+  sketch well_plan on xy(lip) { c = circle(r: b.well_r) }
+  watch_well = cut(well_plan, depth: lip - foot_z)
+  sketch view_side on xz { p = polygon([[0, lip - 1 mm], [view / 2, lip - 1 mm], [view / 2, lip + 0.8 mm], [view / 2 + 2.5 mm, top_z + 0.1 mm], [0, top_z + 0.1 mm]]) }
+  view_hole = cut(view_side, axis: y)
+  // why: about 1 mm of air over the ears, so only the soft lip touches. If the lip ever breaks, these still hold the watch
+  // The ears slope, so the notches go up in steps. They never come closer to the glass than the lip
+  let en = w.ear_span / 2 + 0.8 mm
+  sketch ear_a on xy(10.6 mm) { e = (polygon([[9.2 mm, 12 mm], [9.2 mm, en], [13 mm, en], [13 mm, 24 mm], [19.6 mm, 15 mm], [16 mm, 12 mm]]) + polygon([[9.2 mm, -12 mm], [9.2 mm, -en], [13 mm, -en], [13 mm, -24 mm], [19.6 mm, -15 mm], [16 mm, -12 mm]]) + polygon([[-9.2 mm, 12 mm], [-9.2 mm, en], [-13 mm, en], [-13 mm, 24 mm], [-19.6 mm, 15 mm], [-16 mm, 12 mm]]) + polygon([[-9.2 mm, -12 mm], [-9.2 mm, -en], [-13 mm, -en], [-13 mm, -24 mm], [-19.6 mm, -15 mm], [-16 mm, -12 mm]])) & rect(60 mm, 36.4 mm) }
+  ear_room_a = cut(ear_a, depth: 10.6 mm - foot_z)
+  sketch ear_b on xy(9.4 mm) { e = (polygon([[9.2 mm, 12 mm], [9.2 mm, en], [13 mm, en], [13 mm, 24 mm], [19.6 mm, 15 mm], [16 mm, 12 mm]]) + polygon([[9.2 mm, -12 mm], [9.2 mm, -en], [13 mm, -en], [13 mm, -24 mm], [19.6 mm, -15 mm], [16 mm, -12 mm]]) + polygon([[-9.2 mm, 12 mm], [-9.2 mm, en], [-13 mm, en], [-13 mm, 24 mm], [-19.6 mm, 15 mm], [-16 mm, 12 mm]]) + polygon([[-9.2 mm, -12 mm], [-9.2 mm, -en], [-13 mm, -en], [-13 mm, -24 mm], [-19.6 mm, -15 mm], [-16 mm, -12 mm]])) & rect(60 mm, 40.8 mm) }
+  ear_room_b = cut(ear_b, depth: 9.4 mm - foot_z)
+  sketch ear_c on xy(8.5 mm) { e = (polygon([[9.2 mm, 12 mm], [9.2 mm, en], [13 mm, en], [13 mm, 24 mm], [19.6 mm, 15 mm], [16 mm, 12 mm]]) + polygon([[9.2 mm, -12 mm], [9.2 mm, -en], [13 mm, -en], [13 mm, -24 mm], [19.6 mm, -15 mm], [16 mm, -12 mm]]) + polygon([[-9.2 mm, 12 mm], [-9.2 mm, en], [-13 mm, en], [-13 mm, 24 mm], [-19.6 mm, 15 mm], [-16 mm, 12 mm]]) + polygon([[-9.2 mm, -12 mm], [-9.2 mm, -en], [-13 mm, -en], [-13 mm, -24 mm], [-19.6 mm, -15 mm], [-16 mm, -12 mm]])) & rect(60 mm, 45.2 mm) }
+  ear_room_c = cut(ear_c, depth: 8.5 mm - foot_z)
+  sketch ear_d on xy(7.4 mm) { e = (polygon([[9.2 mm, 12 mm], [9.2 mm, en], [13 mm, en], [13 mm, 24 mm], [19.6 mm, 15 mm], [16 mm, 12 mm]]) + polygon([[9.2 mm, -12 mm], [9.2 mm, -en], [13 mm, -en], [13 mm, -24 mm], [19.6 mm, -15 mm], [16 mm, -12 mm]]) + polygon([[-9.2 mm, 12 mm], [-9.2 mm, en], [-13 mm, en], [-13 mm, 24 mm], [-19.6 mm, 15 mm], [-16 mm, 12 mm]]) + polygon([[-9.2 mm, -12 mm], [-9.2 mm, -en], [-13 mm, -en], [-13 mm, -24 mm], [-19.6 mm, -15 mm], [-16 mm, -12 mm]])) & rect(60 mm, 60 mm) }
+  ear_room_d = cut(ear_d, depth: 7.4 mm - foot_z)
+  // Thumb room over both buttons, and the same on the left for air
+  sketch side_plan on xy(lip - 2.4 mm) {
+    s = (polygon([[0, 0], [40 mm, -31.5 mm], [40 mm, 31.5 mm]]) + polygon([[0, 0], [-40 mm, -31.5 mm], [-40 mm, 31.5 mm]])) - circle(r: 21 mm)
+  }
+  button_room = cut(side_plan, depth: lip - 2.4 mm - foot_z)
+  // why: the arm roots stay beyond 27 mm, clear of the notches for the ears
+  // Three small ribs centre the watch. why: with the 0.5 mm of play in the well, a press would slide the watch and not click
+  param rib_gap = 0.15 mm in 0.05..0.4 mm "Play between the ribs and the watch"
+  sketch rib_plan on xy(lip - 2.4 mm) {
+    r = (repeat(rect(3 mm, 4 mm), at: [[w.case_d / 2 + rib_gap + 1.5 mm, 0]]) + turn(rect(3 mm, 4 mm, center: [w.case_d / 2 + rib_gap + 1.5 mm, 0]), 155 deg) + turn(rect(3 mm, 4 mm, center: [w.case_d / 2 + rib_gap + 1.5 mm, 0]), 205 deg)) & circle(r: 23.5 mm)
+  }
+  ribs = extrude(rib_plan, 2.4 mm)
+  // Spring arms. why: they run round the outside and bend along the print layers. An arm hanging from the rim would snap between layers
+  let ay = 15.5 mm
+  sketch arm_plan on xy(foot_z) {
+    a = round(polygon([[7 mm, 27.6 mm], [7 mm, 32 mm], [16.6 mm, 32 mm], [19.6 mm, 30 mm], [19.6 mm, 28.8 mm], [16.3 mm, 28.8 mm], [14.4 mm, 27 mm]]) + stroke([[17.8 mm, 30 mm], [24.7 mm, ay - 1.5 mm]], width: arm), 0.6 mm)
+    b = round(polygon([[7 mm, -27.6 mm], [7 mm, -32 mm], [16.6 mm, -32 mm], [19.6 mm, -30 mm], [19.6 mm, -28.8 mm], [16.3 mm, -28.8 mm], [14.4 mm, -27 mm]]) + stroke([[17.8 mm, -30 mm], [24.7 mm, -ay + 1.5 mm]], width: arm), 0.6 mm)
+  }
+  arms = extrude(arm_plan, top_z - foot_z)
+  // Thumb pads. Their backs follow the rim, so the rim stops them after about 1.3 mm at the button
+  let low_z = 2.4 mm - b.split
+  sketch pad_plan on xy(low_z) {
+    f = polygon([[26.95 mm, 2.8 mm], [26.3 mm, 5 mm], [25.7 mm, 7 mm], [24.85 mm, 9 mm], [23.95 mm, 11 mm], [23.75 mm, 14.3 mm], [23.1 mm, 16.6 mm], [25 mm, 17.8 mm], [reach - 3 mm, 16.6 mm], [reach, 13.5 mm], [reach, 5.4 mm], [28.6 mm, 5.4 mm], [28.6 mm, 2.8 mm]], corner: [0, 0, 0, 0, 0, 0, 0, 1 mm, 1.5 mm, 1.5 mm, 1 mm, 0, 0.5 mm])
+    r = polygon([[26.95 mm, -2.8 mm], [26.3 mm, -5 mm], [25.7 mm, -7 mm], [24.85 mm, -9 mm], [23.95 mm, -11 mm], [23.75 mm, -14.3 mm], [23.1 mm, -16.6 mm], [25 mm, -17.8 mm], [reach - 3 mm, -17.8 mm], [reach, -14.5 mm], [reach, -5.4 mm], [28.6 mm, -5.4 mm], [28.6 mm, -2.8 mm]], corner: [0, 0, 0, 0, 0, 0, 0, 1 mm, 1.5 mm, 1.5 mm, 1 mm, 0, 0.5 mm])
+  }
+  pads = extrude(pad_plan, top_z - low_z)
+  // A fixed ridge between them, so the thumb can feel which is which. Its wings lie in front of the pad ends
+  // why: a glove or sleeve could pull a pad outwards and snap its arm. The wings stop it after about 0.6 mm, and hold a pad whose arm broke
+  sketch ridge_plan on xy(4.5 mm) { d = rect(reach - 23.2 mm, 3.4 mm, center: [(reach + 24 mm) / 2, 0]) + rect(2.4 mm, 8.2 mm, center: [30.4 mm, 0]) }
+  ridge_down = extrude(ridge_plan, top_z - 4.5 mm)
+  // A wider root, higher up only, so the pads' feet pass below it
+  sketch root_plan on xy(8 mm) { d = polygon([[23.6 mm, -3.4 mm], [24.5 mm, -2.8 mm], [25.6 mm, -1.6 mm], [25.6 mm, 1.6 mm], [24.5 mm, 2.8 mm], [23.6 mm, 3.4 mm]]) }
+  ridge_root = extrude(root_plan, top_z - 8 mm)
+  // The faces lean back, so a thumb can press inwards and down. The front pad sits 1.5 mm lower than the rear one
+  let lean = 3 mm
+  sketch slope_front on xz(-4.6 mm) { p = polygon([[reach - lean - 1.5 mm, top_z + 0.1 mm], [reach - 1.5 mm, low_z - 0.1 mm], [reach + 9 mm, low_z - 0.1 mm], [reach + 9 mm, top_z + 0.1 mm]]) }
+  face_front = cut(slope_front, depth: 30 mm)
+  sketch slope_rear on xz(40 mm) { p = polygon([[reach - lean, top_z + 0.1 mm], [reach, low_z - 0.1 mm], [reach + 9 mm, low_z - 0.1 mm], [reach + 9 mm, top_z + 0.1 mm]]) }
+  face_rear = cut(slope_rear, depth: 38.5 mm)
+  // Marks to feel through a glove: three grooves on the rear pad, one round dimple on the front one
+  let fa = atan(lean / (top_z - low_z))
+  let mz = (top_z + low_z) / 2
+  frame rear_face = place(origin: [reach - lean / 2, -10.4 mm, mz], z: [cos(fa), 0, sin(fa)], x: [0, 1, 0])
+  sketch groove_plan on rear_face { g = repeat(rect(1.4 mm, 30 mm), at: [[-3.3 mm, 0], [0, 0], [3.3 mm, 0]]) }
+  grooves = cut(groove_plan, depth: 0.8 mm)
+  frame front_face = place(origin: [reach - lean / 2 - 1.5 mm, 9.9 mm, mz], z: [cos(fa), 0, sin(fa)], x: [0, 1, 0])
+  sketch dimple_plan on front_face { g = circle(d: 6.6 mm) }
+  dimple = cut(dimple_plan, depth: 0.8 mm)
+  // Feet that hang just above the shelf in the bottom part. why: a thumb that leans down on a pad would overload its arm
+  sketch foot_rear on xz(3.2 mm) { p = polygon([[22.8 mm, low_z], [27.5 mm, low_z], [27.5 mm, 6.6 mm], [22.8 mm, 1.9 mm]]) }
+  rear_foot = extrude(foot_rear, 4.3 mm)
+  sketch foot_front on xz(-7.5 mm) { p = polygon([[22.8 mm, low_z], [27.5 mm, low_z], [27.5 mm, 6.6 mm], [22.8 mm, 1.9 mm]]) }
+  front_foot = extrude(foot_front, 4.3 mm)
+  // Colours on the screen only, to show the two thumb faces. It prints in one plastic
+  color face_rear "#d97757"
+  color face_front "#8fa3b8"
+  // Noses that press the watch's own buttons, below the rim. They rest outside the buttons, so the cover drops straight on
+  // why: nothing may rest on a button. A held Home button opens the assistant, and several presses can start an SOS
+  // why: the buttons follow the round case, so each nose faces its button square on. Its middle stands 0.3 mm proud, to press the centre
+  let ca = cos(w.button_a)
+  let sa = sin(w.button_a)
+  let rb = w.case_d / 2 + w.button_out + gap_back
+  let rh = w.case_d / 2 + w.button_out + gap_home
+  sketch nose_plan on xy(4.6 mm) {
+    f = polygon([[(rh + 0.3 mm) * ca + 2.7 mm * sa, (rh + 0.3 mm) * sa - 2.7 mm * ca], [rh * ca + 0.8 mm * sa, rh * sa - 0.8 mm * ca], [rh * ca - 0.8 mm * sa, rh * sa + 0.8 mm * ca], [(rh + 0.3 mm) * ca - 2.7 mm * sa, (rh + 0.3 mm) * sa + 2.7 mm * ca], [25.4 mm, 13.4 mm], [26.2 mm, 8.2 mm]])
+    r = polygon([[(rb + 0.3 mm) * ca + 2.7 mm * sa, -(rb + 0.3 mm) * sa + 2.7 mm * ca], [rb * ca + 0.8 mm * sa, -rb * sa + 0.8 mm * ca], [rb * ca - 0.8 mm * sa, -rb * sa - 0.8 mm * ca], [(rb + 0.3 mm) * ca - 2.7 mm * sa, -(rb + 0.3 mm) * sa - 2.7 mm * ca], [25.4 mm, -13.4 mm], [26.2 mm, -8.2 mm]])
+  }
+  noses = extrude(nose_plan, 4.4 mm)
+  // why: printed face down, a flat nose this long would sag onto the rim. This slope lets it grow out of the pad
+  sketch nose_slope_front on xz(-6.5 mm) { p = polygon([[23.6 mm, 9.1 mm], [23.6 mm, 8.9 mm], [20.9 mm, 6.9 mm], [19 mm, 6.9 mm], [19 mm, 9.1 mm]]) }
+  nose_under_front = cut(nose_slope_front, depth: 7.4 mm)
+  sketch nose_slope_rear on xz(13.9 mm) { p = polygon([[23.6 mm, 9.1 mm], [23.6 mm, 8.9 mm], [20.9 mm, 6.9 mm], [19 mm, 6.9 mm], [19 mm, 9.1 mm]]) }
+  nose_under_rear = cut(nose_slope_rear, depth: 7.4 mm)
+  frame face = place(origin: [0, 0, top_z], z: [0, 0, 1], x: [1, 0, 0])
+  // 90 degree seats for M4 countersunk heads up to 8.4 mm across
+  screws = hole(face, at: [[0, b.sy], [0, -b.sy]], d: 4.5 mm, countersink_d: 8.6 mm)
+  frame seats = axis(screws, at: block.end)
+  // Face down, so the front comes out smooth and nothing needs support
+  frame print_bed = place(origin: [0, 0, top_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,21 @@
+partdown 3
+assembly "XSR 155 watch mount" {
+  // Set by turning the mount on the bar before the bolts are tightened
+  // why: leaning back more would push it towards the tank
+  param lean = 18 deg in 0..45 deg "Tilt towards the rider"
+  use bar = part("bar.part")
+  use near = part("around.part")
+  use a = assembly("mount.asm")
+  let cr = cos(bar.rise)
+  let sr = sin(bar.rise)
+  let cs = cos(bar.sweep)
+  let ss = sin(bar.sweep)
+  let cl = cos(lean)
+  let sl = sin(lean)
+  // Forward is +y, right is +x. The bar runs up and forward to the right, as at the chosen spot
+  frame bar_place = place(origin: [0, 0, 0], z: [-sr * cs, -sr * ss, cr], x: [cr * cs, cr * ss, sr])
+  frame a_place = place(origin: [0, 0, 0], z: [-cl * sr * cs + sl * ss, -cl * sr * ss - sl * cs, cl * cr], x: [cr * cs, cr * ss, sr])
+  joint bar_on = fixed(bar_place, bar.o, same_way: true)
+  joint near_on = fixed(bar_place, near.o, same_way: true)
+  joint a_on = fixed(a_place, a.body.bar_o, same_way: true)
+}

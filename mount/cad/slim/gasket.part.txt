@@ -1,0 +1,12 @@
+partdown 3
+part "Lip gasket, 0.5 mm silicone tape" {
+  material "Silicone" (density: 1150 kg/m3)
+  color "#c8693a"
+  bought
+  designation "Silicone tape, 0.5 mm thick"
+  use w = part("watch.part")
+  param thick = 0.5 mm in 0.3..1 mm "Gasket thickness"
+  sketch s on xy(w.case_h) { c = circle(d: w.case_d - 1.4 mm) - circle(d: 40.4 mm) }
+  gasket = extrude(s, thick)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

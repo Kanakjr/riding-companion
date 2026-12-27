@@ -1,0 +1,13 @@
+partdown 3
+part "Bar shim, 1 mm rubber strip" {
+  // why: soft rubber (about 60 Shore A). Printed TPU is several times stiffer and would overload the ears
+  material "EPDM rubber" (density: 1300 kg/m3)
+  color "#c8693a"
+  bought
+  designation "EPDM rubber sheet, 60 Shore A"
+  use bar = part("bar.part")
+  param wide = 23 mm in 10..50 mm "Width along the bar"
+  sketch s on yz { c = circle(d: bar.bar_d + 2 * bar.shim_t) - circle(d: bar.bar_d) - rect(20 mm, 1.6 mm, center: [bar.bar_d / 2 + 5 mm, 0]) }
+  shim = extrude(s, wide, both: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

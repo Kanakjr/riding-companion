@@ -1,0 +1,47 @@
+partdown 3
+part "Fit test: top cover, light" {
+  material "PETG"
+  color "#2a2c30"
+  made by print(walls: 2, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+  use w = part("watch.part")
+  use g = part("gasket.part")
+  use b = part("body.part")
+  param view = 39.4 mm in 38..42 mm "Clear opening over the screen"
+  // The soft tape on this lip is what touches the watch
+  let lip = w.case_h + g.thick
+  let top_z = lip + 3.2 mm
+  let foot_z = b.split
+  sketch outline_plan on xy(foot_z) {
+    o = round(circle(r: 25 mm) + polygon([[-21.3 mm, 14 mm], [-16.2 mm, 27 mm], [-9 mm, 32 mm], [9 mm, 32 mm], [16.2 mm, 27 mm], [21.3 mm, 14 mm], [21.3 mm, -14 mm], [16.2 mm, -27 mm], [9 mm, -32 mm], [-9 mm, -32 mm], [-16.2 mm, -27 mm], [-21.3 mm, -14 mm]]), 4 mm)
+  }
+  block = extrude(outline_plan, top_z - foot_z)
+  soft = chamfer(edges(block.end), 0.8 mm)
+  sketch well_plan on xy(lip) { c = circle(r: b.well_r) }
+  watch_well = cut(well_plan, depth: lip - foot_z)
+  sketch view_side on xz { p = polygon([[0, lip - 1 mm], [view / 2, lip - 1 mm], [view / 2, lip + 0.8 mm], [view / 2 + 2.5 mm, top_z + 0.1 mm], [0, top_z + 0.1 mm]]) }
+  view_hole = cut(view_side, axis: y)
+  // why: about 1 mm of air over the ears, so only the soft lip touches. If the lip ever breaks, these still hold the watch
+  // The ears slope, so the notches go up in steps. They never come closer to the glass than the lip
+  let en = w.ear_span / 2 + 0.8 mm
+  sketch ear_a on xy(10.6 mm) { e = (polygon([[9.2 mm, 12 mm], [9.2 mm, en], [13 mm, en], [13 mm, 24 mm], [19.6 mm, 15 mm], [16 mm, 12 mm]]) + polygon([[9.2 mm, -12 mm], [9.2 mm, -en], [13 mm, -en], [13 mm, -24 mm], [19.6 mm, -15 mm], [16 mm, -12 mm]]) + polygon([[-9.2 mm, 12 mm], [-9.2 mm, en], [-13 mm, en], [-13 mm, 24 mm], [-19.6 mm, 15 mm], [-16 mm, 12 mm]]) + polygon([[-9.2 mm, -12 mm], [-9.2 mm, -en], [-13 mm, -en], [-13 mm, -24 mm], [-19.6 mm, -15 mm], [-16 mm, -12 mm]])) & rect(60 mm, 36.4 mm) }
+  ear_room_a = cut(ear_a, depth: 10.6 mm - foot_z)
+  sketch ear_b on xy(9.4 mm) { e = (polygon([[9.2 mm, 12 mm], [9.2 mm, en], [13 mm, en], [13 mm, 24 mm], [19.6 mm, 15 mm], [16 mm, 12 mm]]) + polygon([[9.2 mm, -12 mm], [9.2 mm, -en], [13 mm, -en], [13 mm, -24 mm], [19.6 mm, -15 mm], [16 mm, -12 mm]]) + polygon([[-9.2 mm, 12 mm], [-9.2 mm, en], [-13 mm, en], [-13 mm, 24 mm], [-19.6 mm, 15 mm], [-16 mm, 12 mm]]) + polygon([[-9.2 mm, -12 mm], [-9.2 mm, -en], [-13 mm, -en], [-13 mm, -24 mm], [-19.6 mm, -15 mm], [-16 mm, -12 mm]])) & rect(60 mm, 40.8 mm) }
+  ear_room_b = cut(ear_b, depth: 9.4 mm - foot_z)
+  sketch ear_c on xy(8.5 mm) { e = (polygon([[9.2 mm, 12 mm], [9.2 mm, en], [13 mm, en], [13 mm, 24 mm], [19.6 mm, 15 mm], [16 mm, 12 mm]]) + polygon([[9.2 mm, -12 mm], [9.2 mm, -en], [13 mm, -en], [13 mm, -24 mm], [19.6 mm, -15 mm], [16 mm, -12 mm]]) + polygon([[-9.2 mm, 12 mm], [-9.2 mm, en], [-13 mm, en], [-13 mm, 24 mm], [-19.6 mm, 15 mm], [-16 mm, 12 mm]]) + polygon([[-9.2 mm, -12 mm], [-9.2 mm, -en], [-13 mm, -en], [-13 mm, -24 mm], [-19.6 mm, -15 mm], [-16 mm, -12 mm]])) & rect(60 mm, 45.2 mm) }
+  ear_room_c = cut(ear_c, depth: 8.5 mm - foot_z)
+  sketch ear_d on xy(7.4 mm) { e = (polygon([[9.2 mm, 12 mm], [9.2 mm, en], [13 mm, en], [13 mm, 24 mm], [19.6 mm, 15 mm], [16 mm, 12 mm]]) + polygon([[9.2 mm, -12 mm], [9.2 mm, -en], [13 mm, -en], [13 mm, -24 mm], [19.6 mm, -15 mm], [16 mm, -12 mm]]) + polygon([[-9.2 mm, 12 mm], [-9.2 mm, en], [-13 mm, en], [-13 mm, 24 mm], [-19.6 mm, 15 mm], [-16 mm, 12 mm]]) + polygon([[-9.2 mm, -12 mm], [-9.2 mm, -en], [-13 mm, -en], [-13 mm, -24 mm], [-19.6 mm, -15 mm], [-16 mm, -12 mm]])) & rect(60 mm, 60 mm) }
+  ear_room_d = cut(ear_d, depth: 7.4 mm - foot_z)
+  // Thumb room over both buttons, and the same on the left for air
+  sketch side_plan on xy(lip - 2.4 mm) {
+    s = (polygon([[0, 0], [40 mm, -31.5 mm], [40 mm, 31.5 mm]]) + polygon([[0, 0], [-40 mm, -31.5 mm], [-40 mm, 31.5 mm]])) - circle(r: 21 mm)
+  }
+  button_room = cut(side_plan, depth: lip - 2.4 mm - foot_z)
+  frame face = place(origin: [0, 0, top_z], z: [0, 0, 1], x: [1, 0, 0])
+  // 90 degree seats for M4 countersunk heads up to 8.4 mm across
+  screws = hole(face, at: [[0, b.sy], [0, -b.sy]], d: 4.5 mm, countersink_d: 8.6 mm)
+  frame seats = axis(screws, at: block.end)
+  // Face down, so the front comes out smooth and nothing needs support
+  frame print_bed = place(origin: [0, 0, top_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

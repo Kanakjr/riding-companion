@@ -1,0 +1,15 @@
+partdown 3
+part "Charging puck (reference)" {
+  material "Puck" (density: 2000 kg/m3)
+  color "#e6e6e2"
+  bought
+  // rough: the top is drawn flat. A dished top lowers the watch, so measure watch and puck snapped together
+  // Measured with a caliper on a third-party puck: 29.3 mm across, 9.1 mm high at the edge. A newer Samsung
+  // puck is 29.4 x 7.7 mm, and would need a 1.4 mm spacer under it
+  param puck_d = 29.3 mm in 26..31 mm "Puck width"
+  param puck_h = 9.1 mm in 5..12 mm "Puck height, base to where the watch touches"
+  param cable_w = 6 mm in 4..9 mm "Slot for the cable"
+  sketch s on xy { c = circle(d: puck_d) }
+  puck = extrude(s, puck_h, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
