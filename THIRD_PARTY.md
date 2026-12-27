@@ -41,4 +41,5 @@ No map data is in this repository.
 ## Icons and pictures
 
 The icons are simple line drawings made for this project. `design-first-looks.png` also shows letters in Barlow Condensed and Figtree
-(both SIL OFL 1.1). Those fonts are not in this repository.
+and the pictures in `docs/pictures/tour/` show letters in Inter
+(all SIL OFL 1.1). Those fonts are not in this repository.

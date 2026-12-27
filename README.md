@@ -1,208 +1,112 @@
 # Riding companion
 
-A small round display for a motorcycle handlebar. It shows the next turn, the streets around you and a warning before
-a bump you have hit before. An old Galaxy Watch 4 is the screen, your Android phone does the work, and a 3D printed
-mount holds it on the bar and charges it.
+![A small round display in a black 3D printed mount, held in a hand. Next to it: My phone kept falling. So I built this.](docs/pictures/tour/hero.png)
 
-![The display in its printed mount](docs/pictures/photo-in-hand.jpg)
+**The next turn on your handlebar. Your phone in your pocket.** A small round display you can print and build yourself. It shows
+your next turn, warns you before a bump you have hit before, wakes up with your motorcycle and goes to sleep with it.
 
-> **Never ridden.** Everything here was tried at a desk and on emulators. The mount has not been on a moving bike, bumps
-> were only simulated, and some of the mount's strength checks **fail**. Read [Limits](#limits) before you build it, and have
-> someone qualified check the mount before it goes on a road.
+[See it move](#see-it-move) · [Why I built it](#why-i-built-it) · [How it works](#how-it-works) · [Build one](#build-one) · [Print files](mount/print)
 
-## Why
+![Eight retro faces sliding by: tank stripes, a sunset, a race number, an old gauge and more](docs/pictures/tour/faces.gif)
 
-Bike navigation displays are very expensive. The usual way out, a phone on the bar, is awkward and keeps falling. An old
-smartwatch is small, bright and already has Bluetooth. So the phone stays in your pocket and the bar
-gets a display that shows one thing at a time.
+> **Not on the road yet.** I haven't ridden with it. Bumps were simulated, and some strength estimates for the mount fall short, so
+> have someone qualified check yours before a ride. [All the limits, in plain words](docs/LIMITS.md).
 
-## What it does
+## See it move
 
-![Display screens](docs/pictures/design-display.png)
+<table>
+<tr>
+<td width="33%" valign="top"><img src="docs/pictures/tour/turn-countdown.gif" width="100%" alt="A right turn counts down from 320 metres while the ring empties, and a yellow Bump warning pops in"><br><b>One turn at a time</b><br>The ring empties as you get closer. A yellow "Bump" pops in before a spot that shook you last time.</td>
+<td width="33%" valign="top"><img src="docs/pictures/tour/wake-and-sleep.gif" width="100%" alt="The screen lights up when the bike is switched on and goes dark when it is switched off"><br><b>It wakes with the bike</b><br>Power on, it's awake. Power off, it sleeps. There is nothing to charge, pair or remember.</td>
+<td width="33%" valign="top"><img src="docs/pictures/tour/cards.gif" width="100%" alt="Four coloured cards: nearest petrol pump, way home, music, save this spot"><br><b>Four cards, four colours</b><br>Nearest pump, way home, your music, save this spot. You know the card before you read it.</td>
+</tr>
+</table>
 
-**Navigation**
-- Start navigation in Google Maps as usual. The phone app reads its notification and the display shows the arrow, distance and road.
-- Between turns it shows your own offline street map. It goes back to the arrow close to the turn (300 m, can be changed).
-- If the ride starts from this app, a red line shows our own route. It appears only while it matches Google's turns. Google always wins.
+<sub>These loops are drawn with the app's own shapes and letters, and sped up. Below, the real thing.</sub>
 
-**Between rides**
-- Opens by itself when the bike powers the charger, and sleeps when the power goes.
-- Eight still main screens and one with pulse rings. Swipe the round screen on the phone to change it.
-- Cards on the display's Back button: nearest petrol pump, way home, music, save this spot.
-- Remembers where you parked and how far you have ridden since fuel.
+<table>
+<tr>
+<td width="33%"><img src="docs/pictures/photo-turn.jpg" width="100%" alt="The real display in a hand, showing a left turn in 560 metres"></td>
+<td width="33%"><img src="docs/pictures/photo-bump-warning.jpg" width="100%" alt="The real display showing 430 metres and a yellow Bump warning"></td>
+<td width="33%"><img src="docs/pictures/photo-save-spot.jpg" width="100%" alt="The real display showing the blue Save this spot card"></td>
+</tr>
+</table>
 
-**The road**
-- Feels the road with the display's motion sensor, with the engine's own vibration filtered out, and draws rough stretches on a map.
-- Warns "Bump" about 6 seconds ahead (45 m at least) where an earlier ride felt one, on the same road in the same direction.
+## Why I built it
 
-**The Back button**
+![A silver Yamaha XSR 155 loaded with luggage, with green hills behind it](docs/pictures/tour/loaded-for-a-trip.jpg)
 
-| Press | While navigating | On the main screen |
-|---|---|---|
-| Once | Map or arrow | Next card |
-| Twice | Cards about the ride | Do what the card is for |
-| Three times | Mark a bad spot | Mark a bad spot |
+I travel a lot, and I do it on this. Navigation displays made for motorcycles are crazy expensive. A phone on the handlebar is easy,
+but not really convenient, and then it falls. Mine has fallen a lot of times.
 
-**Private by design.** No accounts, no servers, no analytics. Rides, places and location stay on the phone. The phone uses the
-internet only to download maps and to open a Google Maps link you share with it. The display app has no internet permission.
+I wanted a third way: a small screen that shows me the next turn while my phone stays safe in my pocket. I had one rule. It has to be
+hassle-free, because a clever gadget that needs looking after is just another chore.
 
-More pictures: [designs and photos](docs/PICTURES.md).
+I already had the screen. My old smartwatch has a bright round display, a motion sensor, Bluetooth and two real buttons. So I
+gave it a new job.
 
-## Parts
+## How it works
 
-| Part | Notes |
-|---|---|
-| Samsung Galaxy Watch 4, 44 mm (SM-R870) | The only display tested. The mount fits only this size |
-| Android phone, Android 12 or newer | Tested on one Pixel |
-| Watch charging puck with cable | The pocket is for a 29.3 mm wide, 9.1 mm high puck. Measure yours |
-| 12 V to 5 V converter, fused and sealed | On a feed that goes off with the ignition. Not tested here |
-| Printed parts, about 89 g of black PETG | See [mount/](mount/README.md) |
-| 2 x M5x40 countersunk screws and M5 nuts | Clamp. Lock nuts are better |
-| 2 x M4x25 countersunk screws and M4 nuts | Top cover |
-| 1 mm rubber strip (EPDM, about 60 Shore A), 23 mm wide | Between clamp and bar |
-| 4 mm soft silicone sponge, 0.5 mm silicone tape, a cable tie | Under the puck, under the cover's lip, on the cable |
+![Diagram: the phone app in your pocket sends the next turn over Bluetooth to the display on the handlebar, and the display sends back every bump it feels. Bike power wakes it up.](docs/pictures/tour/how-it-works.png)
 
-The clamp is drawn for a 22.3 mm bar on a Yamaha XSR 155.
+- **Google Maps gives the turns.** Start navigation as usual, and the arrow, distance and road show up on the bar.
+- **Streets work offline.** Between turns you see your own map, saved on the phone.
+- **It learns your roads.** The motion sensor feels a jolt, filters out the engine and remembers the place.
+- **It stays private.** No accounts, no servers, no analytics. Your rides stay on your phone.
 
-## Build the apps
+[Everything it does](docs/FEATURES.md)
 
-You need JDK 17 and the Android SDK with platform 35. Tell the build where they are (these paths are examples):
+![The phone app and the display side by side, both showing the same retro stripes](docs/pictures/photo-with-phone.jpg)
 
-```bash
-export JAVA_HOME=/path/to/jdk-17
-export ANDROID_HOME=/path/to/android-sdk
-```
+Swipe through the faces on the phone, and the round one changes with it.
 
-Then, in this folder:
+## 22 hours, start to click
 
-```bash
-./gradlew :shared:test :maps:test :phone:assembleDebug :watch:assembleRelease
-```
+![Timeline from the idea at 1:52 AM to the first button click at 12:23 AM the next night](docs/pictures/tour/one-day.png)
 
-The first run downloads Gradle 8.11.1 and the build tools. If you already have Gradle 8.11.1, `gradle` works in place of `./gradlew`.
+An AI agent and I started at 1:52 AM. It drew three mounts in 3D, and I picked the one that looks like a little headlamp.
 
-Without internet, and with the build tools already in Gradle's cache, add this. It leaves out only Android's lint check,
-which is a separate download:
+![Three mount designs named Bowl, Bridge and Cradle, with Bowl marked as the chosen one](docs/pictures/tour/three-mounts.png)
 
-```bash
-gradle --offline -x lintVitalAnalyzeRelease -x lintVitalReportRelease -x lintVitalRelease :shared:test :maps:test :phone:assembleDebug :watch:assembleRelease
-```
+I measured the bike, printed the first parts, and they didn't fit.
 
-You get `phone/build/outputs/apk/debug/phone-debug.apk` and `watch/build/outputs/apk/release/watch-release.apk`. Both are signed with
-your own debug key, which is fine for your own devices and not for a store. Use the display's release build: the debug one runs hot.
+![The display sitting on the first printed parts. The guess was 45.4 mm, the real size was 50.9 mm](docs/pictures/tour/the-miss.jpg)
 
-Four map tests need real map files. They are skipped unless you name a folder with `western-zone.map` and `E70_N15.rd5`:
+So I measured again. While fixing it, I asked why it had to be so bulky. It didn't.
 
-```bash
-BIKE_MAPS=/path/to/folder ./gradlew :maps:test
-```
+![The bulky first mount next to the slim one: 70 by 70 mm became 49 by 64 mm, and six printed parts became three](docs/pictures/tour/bulky-to-slim.png)
 
-## Install
+The last idea was springy pads for a thumb, so you can find the buttons without looking. At 12:23 AM I pressed one.
+*Click.*
 
-Turn on developer options and USB or wireless debugging on both devices, connect them with `adb`, then:
+![The top cover with two springy thumb pads on the right side](docs/pictures/mount-thumb-buttons.jpg)
 
-```bash
-adb -s PHONE install -r phone/build/outputs/apk/debug/phone-debug.apk
-adb -s DISPLAY install -r watch/build/outputs/apk/release/watch-release.apk
-adb -s DISPLAY shell cmd package compile -m speed -f bike.companion.watch
-```
+This is where it's meant to sit, drawn onto a photo of my handlebar. That's the next step.
 
-`PHONE` and `DISPLAY` are the names from `adb devices`. Turn wireless debugging off again when you are done.
+![The companion drawn on top of the handlebar beside the speedometer](docs/pictures/tour/where-it-goes.jpg)
 
-Open the app on both. The phone's setup page lists what is missing. When both say they are linked, press **Show a demo turn** in the Display tab.
-That needs the Western India map. Without it, use **Send fake turn** under Tests at the bottom of the same tab.
+## Build one
 
-## Permissions
+![How the mount goes together: top cover, display, charger, bottom, lower clamp](docs/pictures/tour/exploded.png)
 
-**Phone**
+You need a Galaxy Watch 4 (44 mm), an Android phone, a charging puck, 5 V from the bike, four screws and about 89 g of black PETG.
 
-| Permission | Why |
-|---|---|
-| Nearby devices (Bluetooth) | The link to the display |
-| Notification access | Reads Google Maps' turns, and the song that is playing. Other apps' notifications are ignored. If Android calls it restricted: app info > three dots > Allow restricted settings |
-| Location | Moves the map. "Allow all the time" lets a ride be followed without opening the app |
-| Notifications | Keeps the link running |
-| Start after restart | The link comes back by itself. The map needs the app opened once |
-| Internet | Map downloads, and Google Maps links you share |
+1. **Print the mount.** Three parts, no supports, about 3 hours. [Print files](mount/print) and [settings](mount/README.md)
+2. **Build the two apps.** One command. [Build and install](docs/BUILD.md#build-the-apps)
+3. **Get your map.** Any region that OpenStreetMap covers. [Maps](docs/BUILD.md#maps-for-any-region)
+4. **Put it together.** Nine steps, with checks before you ride. [Assembly](docs/BUILD.md#assemble-the-mount)
 
-**Display**
+It's drawn for a 22.3 mm bar on a Yamaha XSR 155. To fit another bike, start from the [STEP files](mount/step).
 
-| Permission | Why |
-|---|---|
-| Nearby devices (Bluetooth) | The link to the phone |
-| Notifications | Keeps the link running |
-| Display over apps | Opens by itself when power comes. If the watch has no such screen, use the first command below |
-| Change secure settings, optional | Turns on the watch's power saving when the bike is off. Second command |
+![Failed printed parts, screws and a caliper on the desk around the finished companion](docs/pictures/tour/the-pile.jpg)
 
-```bash
-adb -s DISPLAY shell appops set bike.companion.watch SYSTEM_ALERT_WINDOW allow
-```
-```bash
-adb -s DISPLAY shell pm grant bike.companion.watch android.permission.WRITE_SECURE_SETTINGS
-```
-
-To undo: the first with `default` in place of `allow`, the second with `revoke` in place of `grant`.
-
-## Maps for any region
-
-The app lists the six Mapsforge maps of India, because that is where it was made. To add yours:
-
-1. Download your map from [download.mapsforge.org/maps/v5](https://download.mapsforge.org/maps/v5/), for example `europe/andorra.map`.
-2. Print its line: `python3 tools/region.py andorra.map "Andorra" europe`
-3. Paste the line into `regions` in [Maps.kt](phone/src/main/kotlin/bike/phone/Maps.kt) and build again.
-4. In the app: Maps tab, **Get the map for where I am**, on Wi-Fi.
-
-The road files for routing come from [brouter.de](https://brouter.de/brouter/segments4/) and cover the world. The app works out
-their names. Without a map everything still works except the streets, the red line, the pump card and the way home.
-Turns are read as English, so set Google Maps to English. Petrol pump names are filtered with Indian gas brands in mind.
-
-The demo turn and demo rides use real streets in Mumbai, so they need the Western India map. For another city change the spots at the top of
-[Demo.kt](phone/src/main/kotlin/bike/phone/Demo.kt).
-
-## Assemble the mount
-
-Printing, settings and strength numbers are in [mount/README.md](mount/README.md). In short:
-
-1. Print the three parts in black PETG. For thumb buttons, print the other top cover.
-2. Lay the cable in, put the sponge in the pocket, press the puck in on top. Leave a little slack, then tie the cable to the chin.
-3. Slide the nuts into their slots. Place the watch without its strap, ears in the notches, buttons on the right.
-4. Put silicone tape on the cover's lip. Fit the cover with two M4 screws, only until snug. The first time, each screw breaks through a thin closed layer.
-5. **On a bench,** check that the watch charges, both buttons click and nothing holds a button down.
-6. Wrap the bar with rubber and clamp the mount with the two M5 screws, evenly, until the halves just touch.
-7. Turn the bar from lock to lock. Nothing may touch the tank, cables, brake hose or switches, and the throttle must snap back freely.
-8. With the bike parked, step through the engine's range. If a thumb button presses itself, use the plain cover.
-9. Ask a mechanic to look at it before the first ride.
-
-## Limits
-
-**Not proven**
-- **Never ridden.** No kilometre has been done with it. The mount has been held in a hand and on a desk only.
-- **Bumps are simulated.** The numbers that decide what a bump is are first guesses and need real rides.
-- The red line, the moving map, vibration, rain and sun are all untested on a bike.
-- Tested with one Galaxy Watch 4 and one Pixel.
-
-**Heat**
-- At 45 °C the display vibrates, warns and rests its screen. **It does not stop the charging.** Unplug it yourself.
-- PETG goes soft at about 70 to 80 °C, and a black part in the sun may reach 60 to 80 °C. Do not leave it on a parked bike in the sun.
-- Warm plastic slowly gives way, so the clamp loosens. Check and re-tighten it often.
-
-**Strength checks that fail or fall short** (computer estimates, not tests)
-- One of the two cover screws lost: **fails** (0.58 to 0.59, wanted 3). The watch can come out.
-- A knock along the bar: just short (2.82, wanted 3).
-- The older, larger shape **failed** a knock at 60 °C (1.82, wanted 3). No hot result is recorded for the current shape.
-- One clamp bolt lost: the mount comes off. A hard knock may turn a clamp that has loosened.
-- Vibration and wear over time are not covered at all.
-
-**Software**
-- The Bluetooth link has no pairing or password. Someone nearby who knows the app could read the turns.
-- It depends on the wording of Google Maps' notification. An update to Maps can break it.
-- It is not a safety device. Set it up before you ride and look at the road.
-- A long press or many presses of the Home button can start an assistant or an SOS call on the watch. Check those settings.
+Everything that failed on the way is still on my desk. Each piece was cheap, quick and told me exactly what to fix.
 
 ## What is where
 
 | Folder | What |
 |---|---|
+| [`mount/`](mount/README.md) | Print files, STEP files, design source, strength estimates |
 | `phone/` | Phone app |
 | `watch/` | Display app |
 | `dial/` | The round dial, used by both apps |
@@ -210,8 +114,7 @@ Printing, settings and strength numbers are in [mount/README.md](mount/README.md
 | `shared/` | Messages, turn wording, geometry, road roughness |
 | `tools/` | `region.py` for a new map, `road.py` for raw road recordings |
 | `design/` | Scripts that draw the cards and main screens (need Python, Pillow and Chrome on a Mac) |
-| `mount/` | Print files, STEP, design source |
-| `docs/` | Pictures |
+| [`docs/`](docs) | [Features](docs/FEATURES.md), [build guide](docs/BUILD.md), [limits](docs/LIMITS.md), [all designs and photos](docs/PICTURES.md) |
 
 ## Credits and licences
 

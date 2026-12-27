@@ -11,7 +11,7 @@ details differ from the app. Not every idea was built.
 | ![](pictures/photo-bump-warning.jpg) Bump warning, simulated | ![](pictures/photo-save-spot.jpg) Save this spot |
 | ![](pictures/photo-clock-card.jpg) Clock card | ![](pictures/photo-display-in-mount.jpg) In the plain cover |
 | ![](pictures/photo-buttons.jpg) Buttons through the plain cover | ![](pictures/photo-caliper-117.jpg) Measuring for the thumb buttons |
-| ![](pictures/photo-caliper-103.jpg) The same, other side | |
+| ![](pictures/photo-caliper-103.jpg) The same, other side | ![](pictures/photo-in-hand.jpg) In a hand, with the parts that failed |
 
 ## App
 
@@ -48,9 +48,6 @@ More ideas. "Save this spot" was built.
 
 ![](pictures/mount-first-concepts.jpg)
 Three first shapes. The left one was chosen.
-
-![](pictures/mount-old-section.jpg)
-The older shape, cut open.
 
 ![](pictures/mount-exploded.jpg)
 Old and current shape, and how the current one goes together.
