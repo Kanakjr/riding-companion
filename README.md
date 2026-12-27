@@ -56,9 +56,9 @@ gave it a new job.
 
 [Everything it does](docs/FEATURES.md)
 
-![The phone app and the display side by side, both showing the same retro stripes](docs/pictures/photo-with-phone.jpg)
+![The phone app on its ride screen, next to four displays in the printed mount: the next turn in 270 metres, offline streets with the route in red, a yellow Bump warning, and an XSR 155 main screen with retro stripes](docs/pictures/tour/phone-and-display.png)
 
-Swipe through the faces on the phone, and the round one changes with it.
+The phone runs the ride, and the display shows the one thing you need right then. Drawn from the app's own design, with made-up streets.
 
 ## 22 hours, start to click
 
